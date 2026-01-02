@@ -7,24 +7,28 @@
   --foreground: #171717;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  /* The header is fixed: keep anchored sections clear of it */
+  scroll-padding-top: 88px;
 }
 
-html, body {
-  scroll-behavior: smooth;
-  overflow-y: scroll; 
+html,
+body {
+  overflow-y: scroll;
 }
 
 ::-webkit-scrollbar {
-  display: none; 
+  display: none;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: 'Inter', sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

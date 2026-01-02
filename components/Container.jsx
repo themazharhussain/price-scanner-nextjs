@@ -2,7 +2,7 @@ import React from "react";
 
 const Container = ({ fillColor = "#FFFFFF", gradient = "bg-gradient-to-b from-purple-100 to-gray-50", children }) => {
   return (
-    <div className={`relative w-full ${gradient} py-16 px-6 rounded-lg`}>
+    <div className={`relative w-full ${gradient} pt-16 pb-12 md:pt-24`}>
  
       <div className="absolute top-0 left-0 w-full overflow-hidden leading-none rotate-180">
         <svg

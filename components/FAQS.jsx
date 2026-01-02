@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { CONTENT } from "@/components/layout";
 
 const FAQS = () => {
   const [openIndex, setOpenIndex] = useState(null);
@@ -42,34 +43,35 @@ const FAQS = () => {
   };
 
   return (
-    <section id="faqs" className="w-full py-14 pb-20  bg-gray-50">
-      <div className="w-3/4 mx-auto md:w-[60%]">
-        <div className="text-left ml-7 my-10">
-          <h5 className="text-center md:text-left text-xl md:text-3xl font-bold text-gray-800 py-4">
-            FAQs
-          </h5>
-          <p className="text-sm text-gray-700">
-            Answers to the most frequently asked questions.
-          </p>
+    <section id="faqs" className="w-full pt-16 pb-24 md:pt-20 md:pb-28 bg-gray-50">
+      <div className={CONTENT}>
+        <div className="text-center mb-10">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-800 pb-2">FAQs</h2>
+          <p className="text-base text-gray-600">Answers to the most frequently asked questions.</p>
         </div>
-        <div className="accordion-group space-y-4">
+        <div className="accordion-group space-y-4 max-w-3xl mx-auto">
           {faqs.map((faq, index) => (
             <div
               key={index}
-              className={`border-b border-gray-200 rounded-2xl transition-all ${
+              className={`border border-gray-200 rounded-2xl transition-colors ${
                 openIndex === index
                   ? "bg-purple-SECONDARY"
-                  : "hover:bg-purple-SECONDARY/20"
+                  : "bg-white hover:bg-purple-SECONDARY/30"
               }`}
             >
               <button
+                type="button"
                 onClick={() => handleToggle(index)}
-                className="w-full px-6 py-6 text-left grid grid-cols-[1fr,24px] gap-4 items-center"
+                aria-expanded={openIndex === index}
+                aria-controls={`faq-answer-${index}`}
+                id={`faq-question-${index}`}
+                className="w-full px-5 md:px-6 py-5 text-left grid grid-cols-[1fr,24px] gap-4 items-center"
               >
-                <p className="text-sm font-medium text-gray-700">
+                <span className="text-base font-medium text-gray-800">
                   {faq.question}
-                </p>
+                </span>
                 <svg
+                  aria-hidden="true"
                   className={`transform transition-transform duration-300 ${
                     openIndex === index ? "rotate-180" : ""
                   }`}
@@ -89,8 +91,8 @@ const FAQS = () => {
               </button>
               
               {openIndex === index && (
-                <div className="px-6 pb-6 pt-2">
-                  <p className="text-sm text-gray-700">{faq.answer}</p>
+                <div id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`} className="px-5 md:px-6 pb-6">
+                  <p className="text-sm md:text-base text-gray-700 leading-relaxed">{faq.answer}</p>
                 </div>
               )}
             </div>

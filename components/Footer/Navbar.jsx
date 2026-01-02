@@ -1,42 +1,26 @@
-"use client";
-import { useState } from "react";
 import Link from "next/link";
 
-const Navbar = ({
-  textClass = "",
-  activeClass = "font-bold",
-}) => {
-  const [activeIndex, setActiveIndex] = useState(null);
+const navItems = [
+  { href: "#home", label: "Home" },
+  { href: "#features", label: "Features" },
+  { href: "#how-work", label: "How It Works" },
+  { href: "#testimonials", label: "Testimonials" },
+  { href: "#faqs", label: "FAQs" },
+];
 
-  const navItems = [
-    { href: "#Home", label: "Home" },
-    { href: "#features", label: "Features" },
-    { href: "#how-work", label: "How It Works" },
-    { href: "#testimonial", label: "Testimonials" },
-    { href: "#faqs", label: "FAQ's" },
-  ];
-
+const Navbar = () => {
   return (
-    <div className="flex items-center justify-center">
-      <ul className="hidden md:flex space-x-8 p-4">
-        {navItems.map((item, index) => (
-          <li
-            key={index}
-            className="text-gray-50 text-xs hover:scale-110 transition-all duration-200"
-          >
-            <Link
-              href={item.href}
-              onClick={() => setActiveIndex(index)}
-              className={`${textClass} ${
-                activeIndex === index ? activeClass : ""
-              } `}
-            >
+    <nav aria-label="Footer">
+      <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 p-4">
+        {navItems.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="text-gray-200 text-sm hover:text-white hover:underline transition-colors">
               {item.label}
             </Link>
           </li>
         ))}
       </ul>
-    </div>
+    </nav>
   );
 };
 

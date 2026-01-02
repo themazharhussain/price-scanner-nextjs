@@ -3,24 +3,26 @@ import React, { useCallback, useRef } from "react";
 import "swiper/css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import Image from "next/image";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { CONTENT } from "@/components/layout";
 
 const testimonials = [
   {
-    image: "/images/testimonials/1.png",
+    image: "/images/testimonials/1.webp",
     details:
       "The price scanner app saved me a lot of money! I was looking to buy a gaming laptop, and thanks to the price alerts, I got it at a 15% discount. Highly recommended for tech enthusiasts!",
     name: "Ali Raza",
     position: "Freelance Developer",
   },
   {
-    image: "/images/testimonials/2.png",
+    image: "/images/testimonials/2.webp",
     details:
       "As someone who shops for electronics regularly, this app is a game-changer! I no longer have to check multiple websites daily. The price drop notifications make everything effortless.",
     name: "Sarah Khan",
     position: "Tech Blogger",
   },
   {
-    image: "/images/testimonials/3.png",
+    image: "/images/testimonials/3.webp",
     details:
       "I run an online store and need to stay updated with competitor prices. This app helps me track price changes across different platforms, making my business more competitive.",
     name: "Owais Ahmed",
@@ -43,8 +45,9 @@ const Testimonial = () => {
   }, []);
 
   return (
-    <section id="testimonials" className="bg-white">
-      <div className="container mx-auto">
+    <section id="testimonials" aria-label="Testimonials">
+      <div className={CONTENT}>
+        <div className="bg-white rounded-2xl shadow-sm px-4 py-6 md:px-10 md:py-10">
         <Swiper
           slidesPerView={1}
           ref={sliderRef}
@@ -66,6 +69,7 @@ const Testimonial = () => {
             </SwiperSlide>
           ))}
         </Swiper>
+        </div>
       </div>
     </section>
   );
@@ -74,15 +78,16 @@ const Testimonial = () => {
 const SingleTestimonial = ({ image, details, name, position, handlePrev, handleNext }) => {
   return (
     <div className="relative flex justify-center ">
-      <div className="relative w-full md:w-11/12 lg:w-10/12 xl:w-10/12">
+      <div className="relative w-full">
         <div className="w-full flex flex-col items-center  md:flex md:flex-row-reverse bg-white ">
-          <div className="relative overflow-visible mb-6 w-full max-w-[300px] md:mb-0 md:mr-6 md:max-w-[460px] md:max-h-[600px]">
+          <div className="relative mb-6 w-full max-w-[300px] md:mb-0 md:mr-6 md:max-w-[420px]">
             <Image
               src={image}
-              alt={name}
-              width={460}
-              height={500}
-              className="rounded w-full h-full transition-all duration-500 ease-in-out transform"
+              alt={`Photo of ${name}`}
+              width={920}
+              height={920}
+              sizes="(max-width: 768px) 300px, 420px"
+              className="rounded-xl w-full h-auto"
             />
           </div>
           <div className="w-full p-4 md:p-6">
@@ -90,24 +95,28 @@ const SingleTestimonial = ({ image, details, name, position, handlePrev, handleN
               <h2 className="text-xl md:text-3xl font-bold text-gray-800 mb-4">
                 What They <span className="text-purple-PRIMARY">Say?</span>
               </h2>
-              <p className="mb-6 text-sm italic leading-relaxed text-[#1E1E1E] md:text-base">
+              <p className="mb-6 text-base italic leading-relaxed text-gray-800">
                 {details}
               </p>
-              <h4 className="text-md text-purple-PRIMARY font-semibold mb-1">{"-"}{name}</h4>
-              <p className="text-sm text-purple-SECONDARY md:text-md">{" "}{position}</p>
+              <p className="text-base text-purple-PRIMARY font-semibold mb-1">{name}</p>
+              <p className="text-sm text-gray-500">{position}</p>
             </div>
             <div className="flex gap-5 my-4">
               <button
+                type="button"
                 onClick={handlePrev}
-                className="px-4 py-2 bg-gray-200 rounded-full hover:bg-purple-PRIMARY transition-all duration-300 ease-in-out"
+                aria-label="Previous testimonial"
+                className="w-11 h-11 flex items-center justify-center bg-gray-200 text-gray-700 rounded-full hover:bg-purple-PRIMARY hover:text-white transition-colors duration-300"
               >
-                <span className="text-lg">&lt;</span>
+                <FaChevronLeft aria-hidden="true" />
               </button>
               <button
+                type="button"
                 onClick={handleNext}
-                className="px-4 py-2 bg-gray-200 rounded-full hover:bg-purple-PRIMARY transition-all duration-300 ease-in-out"
+                aria-label="Next testimonial"
+                className="w-11 h-11 flex items-center justify-center bg-gray-200 text-gray-700 rounded-full hover:bg-purple-PRIMARY hover:text-white transition-colors duration-300"
               >
-                <span className="text-lg">&gt;</span>
+                <FaChevronRight aria-hidden="true" />
               </button>
             </div>
           </div>

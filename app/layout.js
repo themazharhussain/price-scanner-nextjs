@@ -1,11 +1,14 @@
-import {Inter} from "next/font/google";
+import localFont from "next/font/local";
 import "./styles/globals.css";
 import { ScrollProgressBar } from "@/components";
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-})
+// Inter (SIL Open Font License), bundled so builds don't depend on reaching Google Fonts.
+const inter = localFont({
+  src: "./fonts/inter-latin-var.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata = {
   title: "Price Scanner",
@@ -15,12 +18,8 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-      </head>
-      <body
-         className={`${inter.variable}antialiased`}
-      >
+      {/* Browser extensions (e.g. Grammarly) add attributes to <body> before React loads */}
+      <body className={`${inter.className} ${inter.variable} antialiased`} suppressHydrationWarning>
         <ScrollProgressBar />
         {children}
       </body>

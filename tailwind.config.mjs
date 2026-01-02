@@ -26,16 +26,13 @@ export default {
         },
       },
       animation: {
-        marquee: "marquee 30s linear infinite",
+        marquee: "marquee 40s linear infinite",
       },
       keyframes: {
+        // The track holds the logos twice, so moving it by half loops seamlessly
         marquee: {
-          "0%": {
-            transform: "translateX(-100%)",
-          },
-          "100%": {
-            transform: "translateX(100%)",
-          },
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
         },
       },
     },

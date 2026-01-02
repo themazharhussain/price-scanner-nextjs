@@ -19,7 +19,7 @@ export default function Home() {
     >
       <div className="w-full">
         <Header />
-        <main>
+        <main className="pt-[68px] md:pt-[76px]">
           <HeroSection />
           <Slides />
           <WhyChoose />
